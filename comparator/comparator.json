@@ -1,0 +1,38 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "PassiveMemory",
+  "definition_names": [],
+  "theorem_names": [
+    "PassiveMemory.prop_2_1_counts",
+    "PassiveMemory.prop_2_1_sound",
+    "PassiveMemory.prop_2_1_sound_rate",
+    "PassiveMemory.lemma_2_3_bandwidth",
+    "PassiveMemory.lemma_3_2_qubits",
+    "PassiveMemory.lemma_3_1",
+    "PassiveMemory.lemma_3_2",
+    "PassiveMemory.lemma_3_2_reference",
+    "PassiveMemory.prop_4_1",
+    "PassiveMemory.lemma_4_2_observable",
+    "PassiveMemory.thm_1_1_abstract",
+    "PassiveMemory.thm_1_2_c_abstract",
+    "PassiveMemory.lemma_5_1_a",
+    "PassiveMemory.lemma_5_1_b",
+    "PassiveMemory.lemma_5_1_c",
+    "PassiveMemory.sec_2_2_reps_exist",
+    "PassiveMemory.sec_2_2_decoded_obs",
+    "PassiveMemory.lemma_2_3_commutator",
+    "PassiveMemory.thm_1_1_qubits",
+    "PassiveMemory.thm_1_2_c_qubits",
+    "PassiveMemory.sec_2_2_decoded_obs_ref",
+    "PassiveMemory.lemma_2_3_commutator_ref",
+    "PassiveMemory.thm_1_1_qubits_ref",
+    "PassiveMemory.thm_1_2_c_qubits_ref",
+    "PassiveMemory.thm_1_1_n0"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

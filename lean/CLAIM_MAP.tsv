@@ -1,0 +1,37 @@
+paper_claim	paper_lines	lean_declaration	scope_class	scope_notes
+Theorem 1.1: storage under local Markovian dynamics, with a reference system, every decoded test	88-103, 399-418	PassiveMemory.thm_1_1_qubits_ref	PROVED	On n qubits for a CSS code with (Q1), (Q3) and distance at least d_0 n, with the minimum-weight decoder: for every finite-dimensional reference space R and every operator A on (code space) (x) R with norm at most 1, |Tr(D(omega_t - omega_0))| <= e^{-cn} for 0 <= t <= e^{cn}, D = (decoder-dagger (x) id)(A). The joint states have physical marginals evolving by positive trace-preserving maps that fix the Gibbs state; the master equation for D enters in integrated form. Not formalized: the channel construction, the supremum over contractions as a trace or diamond norm, and the deduction of Gibbs invariance from L_t(sigma_beta) = 0.
+Theorem 1.1: storage, physical system alone	88-103, 399-418	PassiveMemory.thm_1_1_qubits	PROVED	The same with no reference system.
+Theorem 1.1: storage in abstract operator form	88-103, 399-418	PassiveMemory.thm_1_1_abstract	PROVED	For any operator D with norm at most 1, [H_0, D] = 0 and [D, T] P_h = 0 for V and the local operators.
+Theorem 1.1: the threshold n_0 exists	93, 415	PassiveMemory.thm_1_1_n0	PROVED	The size condition (1 + sqrt 3) p(n) <= e^{kappa_0 n / 4} with p(n) = 2 K_0 n^{alpha_0} (1 + epsilon_0 n) holds for all large n.
+Theorem 1.2(a): abstract filtered generators	110, 457-486		not formalized	Proposition 5.2 is not formalized (complex Radon measures over Heisenberg-evolved products).
+Theorem 1.2(b): CKG quantum Gibbs samplers	111, 488-578, 739-838		not formalized	Rests on the cited result of Chen, Kastoryano and Gilyen; operator Fourier transforms and contour shifts are not formalized.
+Theorem 1.2(c): zero-temperature unitary storage, with a reference system, every decoded test	112-116, 564-577	PassiveMemory.thm_1_2_c_qubits_ref	PROVED	On n qubits with the minimum-weight decoder, every reference space R and every A on (code space) (x) R with norm at most 1. Not formalized: the supremum over contractions as a diamond norm.
+Theorem 1.2(c): unitary storage, physical system alone	112-116, 564-577	PassiveMemory.thm_1_2_c_qubits	PROVED	The same with no reference system.
+Theorem 1.2(c): unitary storage in abstract operator form	112-116, 564-577	PassiveMemory.thm_1_2_c_abstract	PROVED	For any operator D with the properties of Section 2.2 and Lemma 2.3.
+Theorem 1.3: unconditional instantiation, mixing-time lower bound, spectral-gap collapse	135-150, 590-644		not formalized	Uses the cited code families of Chen-Huang-Liu-Tang and Gay-Granha Jeronimo, trace norms and the KMS inner product.
+Theorem 1.4: linear Pauli energy barrier	154-156, 730-732		not formalized	Section 7 is not formalized.
+Proposition 2.1: min(m_X, m_Z) >= R_0 n / w and m_X + m_Z <= Delta n	194-198, 206-208	PassiveMemory.prop_2_1_counts	PROVED	Binary CSS codes over ZMod 2; k = n - rank H_X - rank H_Z.
+Proposition 2.1: (Q3) with s = rho c_m when min(m_X, m_Z) >= c_m n	203, 209-213	PassiveMemory.prop_2_1_sound	PROVED	(Q3) as: every feasible syndrome is produced by a Pauli string of weight at most |j| / s.
+Proposition 2.1: (Q3) with s = rho R_0 / w	199-203	PassiveMemory.prop_2_1_sound_rate	PROVED	Under (Q1), (Q2), d >= 2 and no zero rows.
+Section 2.2: syndrome coordinates U and the all-state convention of Gay-Granha Jeronimo	218-228		not formalized	The isometry U and the all-state convention of Gay and Granha Jeronimo are not formalized; the decoded observable is written directly as a sum over syndromes.
+Section 2.2: minimum-weight representatives exist (fixed once and for all, identity at zero)	218	PassiveMemory.sec_2_2_reps_exist	PROVED	As printed, with binary representatives X(x)Z(z); the paper's Hermitian choice differs by a phase, which cancels in E_j A E_j-dagger.
+Section 2.2 and Definition 2.2: the decoded observable has norm at most 1 and commutes with H_0	230-242	PassiveMemory.sec_2_2_decoded_obs	PROVED	D = sum over feasible syndromes of E_j A E_j-dagger for A on the code space with norm at most 1; the channel itself is not constructed.
+Section 2.2 and Definition 2.2, with a reference system	230-242	PassiveMemory.sec_2_2_decoded_obs_ref	PROVED	D = (decoder-dagger (x) id_R)(A) for A on (code space) (x) R.
+Lemma 2.3, first assertion: H_0-bandwidth of local operators	258-260, 266	PassiveMemory.lemma_2_3_bandwidth	PROVED	On n qubits, for the CSS check Hamiltonian; T and T-dagger, any B >= |S| Delta.
+Lemma 2.3, second assertion: [D, T] P_h = 0	258-274	PassiveMemory.lemma_2_3_commutator	PROVED	For n > 10 (r Delta / s + r) / d_0, which follows from n >= n_loc.
+Lemma 2.3, second assertion, with a reference system	258-274	PassiveMemory.lemma_2_3_commutator_ref	PROVED	[D, T (x) I] (P_h (x) I) = 0.
+Lemma 3.1: rectangular Sylvester bound	281-291	PassiveMemory.lemma_3_1	PROVED	With existence and uniqueness of the solution.
+Lemma 3.2: spectral-window comparison	293-315	PassiveMemory.lemma_3_2	PROVED	For any self-adjoint H_0 and V of H_0-bandwidth B > 0.
+Lemma 3.2 on qubits: both physical overlap bounds as printed	293-315	PassiveMemory.lemma_3_2_qubits	PROVED	For the CSS check Hamiltonian and V a sum of terms on at most r qubits, B = max(1, r Delta).
+Lemma 3.2, last sentence: tensoring with I_R	298, 314	PassiveMemory.lemma_3_2_reference	PROVED	For any reference inner product space R.
+Proposition 4.1: time-uniform energy confinement	327-355	PassiveMemory.prop_4_1	PROVED	For the physical state (no reference system), Phi positive, trace preserving and fixing the Gibbs state, dim E <= 2^n; the storage theorems with a reference system use it through the physical marginal.
+Lemma 4.2: transfer to diamond-norm storage	361-397	PassiveMemory.lemma_4_2_observable	PROVED	The estimate |Tr(D(rho_t - rho_0))| <= e^{-cn} for one observable (lines 377-393), for density operators confined as in Proposition 4.1 and an evolution given in integrated form. Not formalized: the trace-duality step that gives the trace-norm bound (4.2) and the Hermitianization to the diamond norm in (4.3). Tests with a reference system are covered by the storage theorems on qubits.
+Lemma 5.1(a): windows for evolved local operators	430, 440	PassiveMemory.lemma_5_1_a	PROVED	Abstract form: S of H_0-bandwidth B, B <= lambda n.
+Lemma 5.1(b): commutators of evolved local operators	431, 442-450	PassiveMemory.lemma_5_1_b	PROVED	Abstract form: D with the properties of Lemma 2.3.
+Lemma 5.1(c): commutators of products	432-435, 452	PassiveMemory.lemma_5_1_c	PROVED	Abstract form, as in (b).
+Proposition 5.2: abstract filtered class	457-486		not formalized	Complex Radon measures over Heisenberg-evolved products are not modeled.
+Lemma 5.3: operator Fourier transform bounds	503-521, 739-749		not formalized	Operator Fourier transforms and contour shifts are not modeled.
+Corollary 5.4: frequency mass	523-529, 751-759		not formalized	Depends on Lemma 5.3.
+Proposition 5.5: CKG dissipative part	531-542, 761-799		not formalized	Depends on Lemma 5.3 and the cited sampler construction.
+Proposition 5.6: CKG coherent part	544-552, 801-838		not formalized	Depends on the cited energy-basis formula for the coherent term.
+Definition 7.1 and Lemma 7.2: reachability-component decoder under a linear energy barrier	682-728		not formalized	Section 7 is not modeled.
