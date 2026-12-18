@@ -57,7 +57,7 @@ The decoder as a channel and the syndrome coordinates `U` of Section 2.2 (the de
 
 ## Comparing the statements
 
-[../comparator/Challenge.lean](../comparator/Challenge.lean) repeats the statements of `Paper/Statements.lean` with their proofs left open. See [../comparator/README.md](../comparator/README.md).
+[RegistryChallenge.lean](RegistryChallenge.lean) states `PassiveMemoryTarget.passive_quantum_memory_theorems` using only Mathlib imports and zero custom definitions (`definition_names: []`), with one intentional placeholder; [RegistrySolution.lean](RegistrySolution.lean) proves it from `PassiveMemory`. See [comparator.json](comparator.json) and [README.md](README.md).
 
 ## How this release was checked
 

@@ -1,25 +1,28 @@
-# Lean proofs: passive quantum memories from good quantum locally testable codes
+<!-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -->
+# Passive Quantum Memories from Good Quantum Locally Testable Codes (Lean 4.35.0)
 
-The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_constant-rate-robust-passive-quantum-memory).
+Standalone, zero-custom-definition pure-Mathlib `v4.35.0` formalization of the core storage, spectral-perturbation, energy-confinement, decoder, and CSS-soundness theorems of *Good Quantum Locally Testable Codes Make Passive Memories That Survive Low-Temperature Noise and Weak Perturbations* ([Concept DOI `10.5281/zenodo.25348895`](https://doi.org/10.5281/zenodo.25348895)).
 
-Lean 4 proves, with no hypothesis taken from another paper:
+## Quick Verification
 
-- **Theorem 1.1** and **Theorem 1.2(c)**, the storage estimates, on `n` qubits for the paper's minimum-weight decoder: for every finite-dimensional reference system `R` and every decoded test `A` on `(code space) ⊗ R` with `‖A‖ ≤ 1`, the decoded expectation changes by at most `e^{-cn}` up to time `e^{cn}` (thermal, Theorem 1.1) and by at most `(4 + 2εn)e^{-ηn/2}` for `|t| ≤ e^{ηn/2}` (unitary, Theorem 1.2(c)). The diamond-norm bounds and the decoder as a channel are not formalized, and Theorem 1.1 assumes the invariance of the Gibbs state under the evolution.
-- **Lemma 2.3**, both assertions, the decoded observable of **Section 2.2**, **Lemmas 3.1 and 3.2**, the physical-state form of **Proposition 4.1**, the one-observable estimate of **Lemma 4.2**, the abstract form of **Lemma 5.1**, and **Proposition 2.1**.
+From this `lean/` directory (with Lean `v4.35.0` via `elan` and Mathlib `v4.35.0` fetched):
 
-What is proved, what is outside the formalization, and the definitions: [WHAT_TO_READ.md](WHAT_TO_READ.md).
+```bash
+bash scripts/check.sh
+```
 
-## How to verify
+This checks:
+1. `sha256sum -c FROZEN_STATEMENTS_SHA256SUMS` (frozen statements, proof modules, claim map, axiom probe, and comparator config).
+2. `python3 -B scripts/audit.py --scan` (zero forbidden constructs across all `.lean` files; sole intentional `sorry` in `RegistryChallenge.lean`).
+3. `lake build PassiveMemory RegistrySolution RegistryChallenge` (cold compilation in `module` mode).
+4. `python3 -B scripts/audit.py` (`lake env lean PrintAxioms.lean` confirming all 26 mapped declarations depend strictly on `[propext, Classical.choice, Quot.sound]`).
 
-1. Install Lean's toolchain manager `elan`: <https://lean-lang.org/install/>.
-2. In this folder, run
+## Layout
 
-       bash scripts/check.sh
+- `RegistryChallenge.lean` — Zero-custom-definition pure-Mathlib target theorem `PassiveMemoryTarget.passive_quantum_memory_theorems` (sole intentional `sorry`).
+- `RegistrySolution.lean` — Complete proof of `PassiveMemoryTarget.passive_quantum_memory_theorems` from `PassiveMemory`.
+- `comparator.json` — Comparator specification (`definition_names: []`, `enable_nanoda: true`, standard axioms only).
+- `PassiveMemory/` — Unconditional pure-Mathlib library (`Defs/` and `Proofs/` plus `Paper/Statements.lean`, 24 modules, zero external paper hypotheses).
+- `CLAIM_MAP.tsv`, `PrintAxioms.lean`, `FROZEN_STATEMENTS_SHA256SUMS`, `formalization.yaml`, `WHAT_TO_READ.md`.
 
-   It fetches the compiled Mathlib library, builds every proof, checks the hashes of the frozen statement files, and compares the axioms that Lean reports for each theorem with [AUDIT.md](AUDIT.md). It ends with these lines:
-
-       Audited 25 distinct declarations across 25 mapped rows (11 unmapped).
-       PASS Published AUDIT.md matches the permitted axiom reports.
-       PASS Build, source scan and mapped declaration audit.
-
-Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see [LICENSE](../LICENSE).
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see [LICENSE](../LICENSE).

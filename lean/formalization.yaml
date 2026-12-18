@@ -1,0 +1,190 @@
+version: v0.4
+project:
+  name: Passive quantum memories from good quantum locally testable codes under low-temperature thermal noise and weak static perturbations
+  description: >-
+    The compared statement uses only Mathlib definitions, zero custom
+    definitions, zero custom interface structures, and zero custom axioms, and
+    its proof uses zero custom axioms and imports only Mathlib together with
+    the unconditional PassiveMemory proof library (24 pure-Mathlib modules).
+    Lean proves three unconditional mathematical pillars of Good Quantum
+    Locally Testable Codes Make Passive Memories That Survive Low-Temperature
+    Noise and Weak Perturbations (v2, Concept DOI 10.5281/zenodo.25348895) with
+    zero external mathematical hypotheses:
+    (1) binary CSS code check counts and linear soundness from normalized
+    soundness (Proposition 2.1), existence of minimum-weight syndrome
+    representatives and norm-1 / H_0-commutation of the Heisenberg-picture
+    decoded observable D = (D^dagger otimes id_R)(A) with any finite-dimensional
+    reference system R (Section 2.2), H_0-bandwidth |S| Delta of local
+    operators and exact local commutator [D, T otimes I](P_h otimes I) = 0
+    for h = s d_0 / 5 (Lemma 2.3);
+    (2) rectangular Sylvester bound with unique solution and norm bound
+    ||X|| <= ||Y|| / (u - v) (Lemma 3.1), exponential spectral-window overlap
+    comparison ||(I - P_b) Q_a||, ||(I - Q_b) P_a|| <= exp(-eta n) in abstract
+    operator form, on n qubits for local perturbations V = sum_j v_j, and
+    tensored with I_R (Lemma 3.2), time-uniform energy confinement
+    Tr((I - Q_{5 lambda / 2}) Phi(rho_0)) <= 3 exp(-kappa_0 n) for positive
+    trace-preserving Gibbs-fixing maps (Proposition 4.1), one-observable
+    master-equation transfer bound (Lemma 4.2), and Heisenberg-evolved local
+    operator window and commutator bounds (Lemma 5.1(a)-(c)); and
+    (3) the main exponential-time storage theorems on n qubits with an
+    arbitrary finite-dimensional reference system R (and in abstract operator
+    form): Theorem 1.1 (|Tr(D(omega_t - omega_0))| <= exp(-c n) for
+    0 <= t <= exp(c n), c = kappa_0 / 8, under local Markovian dynamics fixing
+    the perturbed Gibbs state, plus existence of the threshold n_0) and
+    Theorem 1.2(c) (|Tr(D((e^{-itH} otimes I) omega_0 (e^{itH} otimes I) - omega_0))|
+    <= (4 + 2 epsilon n) exp(-eta n / 2) for |t| <= exp(eta n / 2) under
+    zero-temperature unitary evolution).
+    No hypothesis from another paper enters any theorem. The trace-duality and
+    Hermitianization steps to diamond-norm bounds, the decoder as a channel and
+    syndrome-coordinate isometry U, the deduction of Gibbs invariance from
+    L_t(sigma_beta) = 0, the noisy-preparation clause, filtered generators and
+    CKG Gibbs samplers (Theorems 1.2(a)-(b)), explicit qLTC instantiations and
+    spectral-gap/mixing-time bounds (Theorem 1.3), and the linear-barrier
+    generalization (Section 7, Theorem 1.4) remain outside the formalization.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [quant-ph, math-ph]
+  msc2020: [81P70, 81P73, 82B10, 47A55]
+sources:
+- title: "Good Quantum Locally Testable Codes Make Passive Memories That Survive Low-Temperature Noise and Weak Perturbations"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25348895
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25348895
+  relationship: formalizes
+  note: >-
+    Public v2 preprint (main commit ea2ff2ee3489742e4975dcc1549fb1f1d3145c51),
+    Theorems 1.1 and 1.2(c) (decoded observable tests with arbitrary reference
+    system R, plus threshold n_0), Propositions 2.1 and 4.1, Section 2.2, and
+    Lemmas 2.3, 3.1, 3.2, 4.2, and 5.1(a)-(c).
+- title: "Topological quantum memory"
+  authors: [Eric Dennis, Alexei Kitaev, Andrew Landahl, John Preskill]
+  id: 10.1063/1.1499754
+  type: paper
+  location: https://doi.org/10.1063/1.1499754
+  relationship: background
+  note: Foundational paper on topological and self-correcting quantum memories.
+- title: "Topological quantum order: stability under local perturbations"
+  authors: [Sergey Bravyi, Matthew B. Hastings, Spyridon Michalakis]
+  id: 10.1063/1.3490195
+  type: paper
+  location: https://doi.org/10.1063/1.3490195
+  relationship: background
+  note: Perturbative stability background for local quantum Hamiltonians.
+- title: "Quantum locally testable codes"
+  authors: [Dorit Aharonov, Lior Eldar]
+  id: 10.1137/140975498
+  type: paper
+  location: https://doi.org/10.1137/140975498
+  relationship: background
+  note: Definition and foundational properties of quantum locally testable codes.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: Passive quantum memories from good quantum locally testable codes under thermal noise and weak perturbations
+  abstract: >-
+    Lean proves unconditionally (zero custom definitions, zero custom axioms,
+    zero external paper hypotheses) the core storage, spectral-perturbation,
+    and energy-confinement theorems of Good Quantum Locally Testable Codes Make
+    Passive Memories That Survive Low-Temperature Noise and Weak Perturbations:
+    CSS check counts and linear soundness (Proposition 2.1), minimum-weight
+    syndrome decoder properties and exact local commutator [D, T otimes I](P_h otimes I) = 0
+    (Section 2.2, Lemma 2.3), rectangular Sylvester bound (Lemma 3.1),
+    exponential spectral-window overlap bounds (Lemma 3.2, abstract, on n qubits,
+    and tensored with I_R), time-uniform energy confinement (Proposition 4.1),
+    one-observable transfer (Lemma 4.2), Heisenberg-evolved local operator
+    bounds (Lemma 5.1(a)-(c)), and Theorems 1.1 and 1.2(c) showing
+    exponentially long preservation of all decoded observables with any
+    finite-dimensional reference system R under Gibbs-preserving local
+    Markovian dynamics and under zero-temperature unitary evolution.
+status:
+  completeness: partial
+  scope: >-
+    PassiveMemoryTarget.passive_quantum_memory_theorems alone is compared.
+    Zero custom definitions, zero custom interface structures, and zero custom
+    axioms appear in RegistryChallenge, which imports only targeted Mathlib
+    modules and contains one intentional comparison placeholder.
+    RegistrySolution imports Mathlib together with the PassiveMemory proof
+    library (24 pure-Mathlib modules), with zero open proofs and zero custom
+    axioms. All 25 declarations in PassiveMemory are unconditional (zero
+    hypotheses from external papers); the 4 physical-only special cases
+    (R = C) of Section 2.2, Lemma 2.3, and Theorems 1.1 and 1.2(c) are proved
+    and axiom-audited in PassiveMemory alongside the 21 general statements
+    inlined in the compared theorem. The diamond-norm duality/Hermitianization
+    step, decoder channel construction, deduction of Gibbs invariance from
+    L_t(sigma_beta) = 0, noisy preparation, and Theorems 1.2(a)-(b), 1.3, and
+    1.4 remain outside the formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini and OpenAI Codex authored,
+      proved, and packaged the standalone PassiveMemoryTarget formalization and
+      its PassiveMemory proof modules. Separate Google Gemini and OpenAI Codex
+      sessions independently reviewed the statement, scope, and package and
+      verified the proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The compared theorem matches Theorems 1.1 and 1.2(c) (decoded observable
+    estimates with any finite-dimensional reference system R, plus threshold
+    n_0), Propositions 2.1 and 4.1, Section 2.2, and Lemmas 2.3, 3.1, 3.2, 4.2,
+    and 5.1(a)-(c) of public v2 with zero custom definitions and zero external
+    paper hypotheses. As documented in WHAT_TO_READ.md and CLAIM_MAP.tsv,
+    Theorem 1.1 takes Gibbs invariance of the physical marginal evolution and
+    the integrated master equation for D as explicit hypotheses; the trace
+    duality and Hermitianization steps to diamond-norm bounds, the decoder as a
+    channel, noisy preparation, and Theorems 1.2(a)-(b), 1.3, and 1.4 are not
+    formalized.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  - OpenAI Codex
+  notes: >-
+    Independent sessions checked all 25 unconditional declarations in
+    PassiveMemory, verified the zero-custom-definition pure-Mathlib inlining in
+    RegistryChallenge against the v2 manuscript numbering, and ran cold builds,
+    axiom audits, and lake comparator with NanoDa.
+alignment:
+  namespace: PassiveMemoryTarget
+  statements:
+  - source: >-
+      (1) Proposition 2.1 (CSS check counts and linear soundness from normalized
+      soundness), Section 2.2 (existence of minimum-weight syndrome
+      representatives and norm-1 / H_0-commutation of D = (D^dagger otimes id_R)(A)),
+      and Lemma 2.3 (H_0-bandwidth |S| Delta and exact local commutator
+      [D, T otimes I](P_h otimes I) = 0). (2) Lemma 3.1 (rectangular Sylvester
+      bound), Lemma 3.2 (exponential spectral-window overlap bounds in abstract
+      form, tensored with I_R, and on n qubits), Proposition 4.1 (time-uniform
+      energy confinement), Lemma 4.2 (one-observable evolution bound), and
+      Lemma 5.1(a)-(c) (Heisenberg-evolved local operator windows and
+      commutators). (3) Theorem 1.1 (thermal local Markovian storage in abstract
+      form and on n qubits with arbitrary reference system R, plus threshold
+      n_0) and Theorem 1.2(c) (zero-temperature unitary storage in abstract
+      form and on n qubits with arbitrary reference system R).
+    lean: PassiveMemoryTarget.passive_quantum_memory_theorems
+    module: RegistryChallenge
+    status: proved
